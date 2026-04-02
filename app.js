@@ -53,12 +53,13 @@ app.delete('/todos/:id', (req, res) => {
 
  app.get('/todos/active', (req,res) => {
     res.json (todos.filter(t => t.completed === false));
+    
 });
 app.get('/todos/:id', (req,res) => {
 const id = parseInt(req.params.id);
 const todo = todos.find(t => t.id === id);
 if (todo) {
-    res.status(200).json(activeTodos);
+    res.status(200).json(activeTodo);
 } else {
     res.status(404).json({ message: "Todo not found"});
 }
